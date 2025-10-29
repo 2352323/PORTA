@@ -1,0 +1,75 @@
+{% extends 'website/base.html' %}
+{% block content %}
+<h1>Preguntas frecuentes</h1>
+
+<div class="accordion" id="faqList">
+  <div class="faq-item">
+    <button class="faq-toggle" aria-expanded="false" aria-controls="ans-1" id="q-1">
+      ¿Qué tecnologías utilizas para desarrollar tus proyectos?
+    </button>
+    <div id="ans-1" class="faq-answer" hidden>
+      <p>Utilizo principalmente <strong>Python (Django)</strong> para el backend y <strong>HTML, CSS y JavaScript</strong> para el frontend. También implemento bases de datos como <strong>MySQL</strong> y frameworks como <strong>Bootstrap</strong> o <strong>Tailwind CSS</strong> para lograr un diseño moderno y funcional.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-toggle" aria-expanded="false" aria-controls="ans-2" id="q-2">
+      ¿Puedo solicitar una personalización específica en un proyecto?
+    </button>
+    <div id="ans-2" class="faq-answer" hidden>
+      <p>Sí, todos mis proyectos son <strong>personalizables</strong> según las necesidades del cliente o usuario. Durante la fase de planeación, escucho tus requerimientos y propongo soluciones técnicas viables antes de comenzar el desarrollo.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-toggle" aria-expanded="false" aria-controls="ans-3" id="q-3">
+      ¿Cuánto tiempo tarda en completarse un proyecto promedio?
+    </button>
+    <div id="ans-3" class="faq-answer" hidden>
+      <p>Depende del <strong>alcance y complejidad</strong> del proyecto. Por ejemplo:<br>
+      - Un sitio web informativo simple: entre <strong>1 y 2 semanas</strong>.<br>
+      - Un sistema con base de datos y roles de usuario: entre <strong>3 y 5 semanas</strong>.<br>
+      En cada caso, establezco un cronograma claro desde el inicio.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-toggle" aria-expanded="false" aria-controls="ans-4" id="q-4">
+      ¿Tus proyectos son compatibles con dispositivos móviles?
+    </button>
+    <div id="ans-4" class="faq-answer" hidden>
+      <p>Sí, todos mis proyectos están desarrollados con un <strong>diseño responsive</strong>, lo que significa que se adaptan automáticamente a computadoras, tablets y celulares. Así garantizo una <strong>experiencia de usuario fluida</strong> en cualquier dispositivo.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-toggle" aria-expanded="false" aria-controls="ans-5" id="q-5">
+      ¿Cómo puedo ponerme en contacto contigo para colaborar?
+    </button>
+    <div id="ans-5" class="faq-answer" hidden>
+      <p>Puedes contactarme desde la sección <strong>“Contáctame”</strong> del sitio web. También puedes enviarme un mensaje a través del formulario de contacto; respondo normalmente en un plazo de <strong>24 a 48 horas</strong>.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.querySelectorAll('.faq-toggle').forEach(btn => {
+  btn.addEventListener('click', function(){
+    const target = document.getElementById(this.getAttribute('aria-controls'));
+    const expanded = this.getAttribute('aria-expanded') === 'true';
+    this.setAttribute('aria-expanded', !expanded);
+    target.hidden = expanded;
+
+    // animación de UX
+    if(!expanded) target.classList.add('open');
+    else target.classList.remove('open');
+
+    // evento para Google Tag Manager
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'faq_toggle', pregunta_id: this.id, open: !expanded });
+  });
+});
+</script>
+{% endblock %}

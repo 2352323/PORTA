@@ -1,0 +1,56 @@
+
+{% load static %}
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{% block title %}Mi Portafolio{% endblock %}</title>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6Q2XNDPG9E"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6Q2XNDPG9E');
+</script>
+
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+  <!-- Google Tag Manager (body) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MWZMDCZ9"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- /GTM -->
+
+  <header>
+    <nav>
+      <a href="{% url 'home' %}">Home</a>
+      <a href="{% url 'open_list' %}">Open</a>
+      <a href="{% url 'fyq' %}">FAQ</a>
+      <a href="{% url 'contactame' %}">Contáctame</a>
+    </nav>
+  </header>
+
+  <main>
+    {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}
+          <li class="{{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <p>&copy; {{ now.year }} — Estudiante Ingeniería de Software</p>
+  </footer>
+
+  <script src="{% static 'js/main.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,28 @@
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block content %}
+<section>
+  <h1>Registrar Nuevo Proyecto</h1>
+  <form method="post" enctype="multipart/form-data" class="card">
+    {% csrf_token %}
+    
+    <label for="titulo">Título *</label>
+    <input type="text" id="titulo" name="titulo" required>
+
+    <label for="resumen">Resumen *</label>
+    <textarea id="resumen" name="resumen" rows="2" required></textarea>
+
+    <label for="descripcion">Descripción *</label>
+    <textarea id="descripcion" name="descripcion" rows="5" required></textarea>
+
+    <label for="keywords">Palabras clave (separadas por comas) *</label>
+    <input type="text" id="keywords" name="keywords" required>
+
+    <label for="imagen">Imagen *</label>
+    <input type="file" id="imagen" name="imagen" accept="image/*" required>
+
+    <button type="submit" class="btn">Registrar Proyecto</button>
+  </form>
+</section>
+{% endblock %}

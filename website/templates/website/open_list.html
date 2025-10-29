@@ -1,0 +1,29 @@
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block content %}
+<section>
+  <h1>Recetas Disponibles</h1>
+  <div class="grid">
+    {% for item in items %}
+    <article class="card">
+      {% if item.imagen %}
+      <img src="{{ item.imagen.url }}" alt="Imagen de {{ item.titulo }}" class="card-img">
+      {% endif %}
+      
+      <h3><a href="{% url 'open_detail' item.slug %}">{{ item.titulo }}</a></h3>
+      
+      <p class="resumen">{{ item.resumen }}</p>
+      
+      {% if item.keywords %}
+      <p class="keywords"><strong>Keywords:</strong> {{ item.keywords }}</p>
+      {% endif %}
+      
+      <a class="btn" href="{% url 'open_detail' item.slug %}">Ver Receta</a>
+    </article>
+    {% empty %}
+    <p>No hay recetas registradas aún.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

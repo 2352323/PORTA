@@ -1,0 +1,26 @@
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="card">
+  <h1>{{ item.titulo }}</h1>
+  <img src="{{ item.imagen.url }}" alt="{{ item.titulo }}" class="card-img">
+  <p>{{ item.descripcion|linebreaks }}</p>
+  <p><strong>Keywords:</strong> {{ item.keywords }}</p>
+  <a id="cta-ver-mas" href="#" class="btn">Interesado</a>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('cta-ver-mas').addEventListener('click', function(e) {
+  e.preventDefault();
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    event: 'open_cta_click',
+    item_slug: "{{ item.slug }}"
+  });
+  alert('Evento registrado en dataLayer (Google Tag Manager).');
+});
+</script>
+{% endblock %}

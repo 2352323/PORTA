@@ -1,0 +1,53 @@
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block content %}
+<h1>Contáctame</h1>
+<form id="contactForm" method="post" action="{% url 'contactame' %}" novalidate>
+  {% csrf_token %}
+  <label for="nombre">Nombre *</label>
+  <input id="nombre" name="nombre" required minlength="2">
+
+  <label for="correo">Correo *</label>
+  <input id="correo" name="correo" type="email" required>
+
+  <label for="telefono">Teléfono</label>
+  <input id="telefono" name="telefono" type="tel">
+
+  <label for="asunto">Asunto *</label>
+  <input id="asunto" name="asunto" required>
+
+  <label for="mensaje">Mensaje *</label>
+  <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+
+  <button id="submitBtn" type="submit">Enviar</button>
+</form>
+<div id="formErrors" aria-live="polite"></div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(e){
+  const nombre = document.getElementById('nombre').value.trim();
+  const correo = document.getElementById('correo').value.trim();
+  const asunto = document.getElementById('asunto').value.trim();
+  const mensaje = document.getElementById('mensaje').value.trim();
+  const errors = [];
+
+  if(nombre.length < 2) errors.push('Nombre demasiado corto.');
+  if(!/^\S+@\S+\.\S+$/.test(correo)) errors.push('Correo inválido.');
+  if(asunto.length < 3) errors.push('Asunto demasiado corto.');
+  if(mensaje.length < 10) errors.push('Mensaje demasiado corto (min 10 caracteres).');
+
+  if(errors.length){
+    e.preventDefault();
+    document.getElementById('formErrors').innerHTML = '<ul><li>' + errors.join('</li><li>') + '</li></ul>';
+    return false;
+  }
+
+  // push event to dataLayer for GTM
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: 'contact_form_submit' });
+});
+</script>
+{% endblock %}
