@@ -1,0 +1,43 @@
+
+[
+  {
+    "model": "website.recipe",
+    "pk": 100,
+    "fields": {
+      "titulo": "GTA V",
+      "slug": "gta-v",
+      "imagen": "recipes/game1.jpg",
+      "creado_at": "2025-11-04T19:00:00Z",
+      "resumen": "Recorre toda la ciudad en busca de nuevas misiones.",
+      "descripcion": "GTA V es un juego de acción y mundo abierto donde exploras una enorme ciudad.",
+      "keywords": "accion,aventura,open-world"
+    }
+  },
+  {
+    "model": "website.recipe",
+    "pk": 101,
+    "fields": {
+      "titulo": "Halo",
+      "slug": "halo",
+      "imagen": "recipes/game2.jpg",
+      "creado_at": "2025-11-04T19:01:00Z",
+      "resumen": "Lucha estratégica con habilidades y armas futuristas.",
+      "descripcion": "Halo es una saga de disparos en primera persona con campaña y modo multijugador.",
+      "keywords": "fps,shooter,multijugador"
+    }
+  },
+  {
+    "model": "website.recipe",
+    "pk": 102,
+    "fields": {
+      "titulo": "Los simpsons",
+      "slug": "los-simpsons",
+      "imagen": "recipes/game3.jpg",
+      "creado_at": "2025-11-04T19:02:00Z",
+      "resumen": "Un juego divertido basado en la familia Simpsons.",
+      "descripcion": "Los simpsons: disfruta minijuegos y situaciones cómicas con la familia Simpson.",
+      "keywords": "humor,aventura,simpson"
+    }
+  }
+]
+

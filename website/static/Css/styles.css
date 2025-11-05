@@ -62,6 +62,31 @@ h1, h2, h3 {
   margin-bottom: 20px;
 }
 
+.author-name {
+  font-size: 2.8em;
+  font-weight: 600;
+  text-align: center;
+  margin: 0 0 35px 0;
+  background: linear-gradient(135deg, #60a5fa, #8b5cf6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 1px;
+  text-transform: none;
+  animation: fadeInDown 0.8s ease-out;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* ====== Tarjetas ====== */
 .card {
   background-color: #1e293b;
@@ -75,6 +100,39 @@ h1, h2, h3 {
 .card:hover {
   transform: translateY(-6px);
   box-shadow: 0 6px 15px rgba(0,0,0,0.5);
+}
+
+/* ====== Perfil (imagen a la izquierda) ====== */
+.profile {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.profile-photo {
+  width: 400px;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+}
+
+.profile-info {
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .profile {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+
+  .profile-photo {
+    width: 100px;
+    height: 100px;
+  }
 }
 
 /* ====== Formularios ====== */
@@ -189,6 +247,102 @@ footer {
   margin-bottom: 5px;
 }
 
+/* ====== Banners ====== */
+.banners-section {
+  margin-top: 40px;
+}
+
+.banners-section h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #f1f5f9;
+}
+
+.banners {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin: 0 auto;
+}
+
+/* ====== Grid de items (recetas / videojuegos) ====== */
+.grid {
+  display: grid;
+  /* columnas más anchas para que las imágenes ocupen más espacio */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.card-img {
+  width: 100%;
+  height: 260px; /* aumenté la altura para que ocupen más espacio */
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 768px) {
+  .card-img {
+    height: 180px; /* tamaño más razonable en móvil */
+  }
+}
+
+  /* Títulos de los items en la grid: color blanco */
+  .grid .card h3,
+  .grid .card h3 a {
+    color: #ffffff;
+  }
+
+.resumen {
+  color: #cbd5e1;
+  margin-bottom: 12px;
+}
+
+.keywords {
+  color: #94a3b8;
+  font-size: 0.9em;
+  margin-bottom: 12px;
+}
+
+.banner-card {
+  background: linear-gradient(135deg, #1e293b, #334155);
+  border-radius: 12px;
+  padding: 20px;
+  text-decoration: none;
+  color: #f1f5f9;
+  transition: transform 0.3s, box-shadow 0.3s;
+  border: 1px solid #334155;
+}
+
+.banner-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  border-color: #60a5fa;
+}
+
+.banner-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.banner-title {
+  font-size: 1.2em;
+  font-weight: 500;
+}
+
+.banner-arrow {
+  font-size: 1.5em;
+  opacity: 0.7;
+  transition: transform 0.3s;
+}
+
+.banner-card:hover .banner-arrow {
+  transform: translateX(5px);
+  opacity: 1;
+}
+
 /* ====== Responsive ====== */
 @media (max-width: 768px) {
   nav {
@@ -206,5 +360,9 @@ footer {
 
   .faq-toggle {
     font-size: 0.95em;
+  }
+
+  .banners {
+    grid-template-columns: 1fr;
   }
 }

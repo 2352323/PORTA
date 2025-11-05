@@ -3,7 +3,7 @@
 
 {% block content %}
 <section>
-  <h1>Recetas Disponibles</h1>
+  <h1>Videojuegos Disponibles</h1>
   <div class="grid">
     {% for item in items %}
     <article class="card">
@@ -19,10 +19,10 @@
       <p class="keywords"><strong>Keywords:</strong> {{ item.keywords }}</p>
       {% endif %}
       
-      <a class="btn" href="{% url 'open_detail' item.slug %}">Ver Receta</a>
+  <a class="btn" href="{% url 'open_detail' item.slug %}">Ver detalle</a>
     </article>
     {% empty %}
-    <p>No hay recetas registradas aún.</p>
+    <p>No hay juegos registrados aún.</p>
     {% endfor %}
   </div>
 </section>

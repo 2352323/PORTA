@@ -2,14 +2,18 @@
 {% load static %}
 
 {% block content %}
-<section>
-  <div class="card">
-    <h2>Perfil Profesional</h2>
-    <p>
-      Soy estudiante de Ingeniería de Software con conocimientos en desarrollo web,
-      bases de datos y lógica de programación. Me apasiona crear soluciones tecnológicas
-      eficientes y fáciles de usar.
-    </p>
+<section class="profile-section">
+  <h1 class="author-name">Brayan Felipe Florez Garay</h1>
+  <div class="profile card">
+    <img src="{% static 'images/FOTO.jpeg' %}" alt="Foto del perfil" class="profile-photo">
+    <div class="profile-info">
+      <h2>Perfil Profesional</h2>
+      <p>
+        Soy estudiante de Ingeniería de Software con conocimientos en desarrollo web,
+        bases de datos y lógica de programación. Me apasiona crear soluciones tecnológicas
+        eficientes y fáciles de usar.
+      </p>
+    </div>
   </div>
 
   <div class="card">
@@ -30,6 +34,24 @@
     <h2>Contacto</h2>
     <p>Email: brayanflorez@gmail.com</p>
     <p>Celular: 3054461722</p>
+  </div>
+
+  <div class="banners-section">
+    <h2>Profesionales Recomendados</h2>
+    <div class="banners">
+      <a href="https://josebenjumea.site/" target="_blank" class="banner-card">
+        <div class="banner-content">
+          <span class="banner-title">josebenjumea.site</span>
+          <span class="banner-arrow">→</span>
+        </div>
+      </a>
+      <a href="https://araque08.com/" target="_blank" class="banner-card">
+        <div class="banner-content">
+          <span class="banner-title">araque08.com</span>
+          <span class="banner-arrow">→</span>
+        </div>
+      </a>
+    </div>
   </div>
 </section>
 {% endblock %}
